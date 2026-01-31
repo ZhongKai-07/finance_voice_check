@@ -1,0 +1,259 @@
+{
+  "report_id": "REP_BOND_001",
+  "product_type": "bond",
+  "dialogue_summary": "销售人员丽莎代表华泰金融与客户王云先生（公司账户P05432C1）进行债券电话下单。对话中完成了部分身份核实、交易指令复述、费用及利益披露、风险提示，并最终获得客户两次‘可以’回应作为下单确认。但存在多处关键信息缺失或识别错误（如债券代码、票息率、到期日等字段明显ASR误识），且未见明确的集中度风险评估与披露、投资年期匹配性说明，客户称呼与专业投资者资质核验过程不完整。",
+  "checklist": [
+    {
+      "category": "1. 核实客户身份",
+      "requirement": "确认客户称呼（先生/小姐）",
+      "status": "Incomplete",
+      "evidence": "B: 喂 你好 请问是王云 请王总吗；A: Wei, dui.",
+      "analysis": "销售使用了‘王总’这一尊称，但未明确确认客户姓氏+称谓组合（如‘王云先生’），且客户回应‘Wei, dui’（疑似ASR将‘喂，对’误转为英文+中文混杂），未形成清晰的身份称呼确认闭环。"
+    },
+    {
+      "category": "1. 核实客户身份",
+      "requirement": "核对账户号码",
+      "status": "Confirmed",
+      "evidence": "B: 贵公司的招募号码是P05432C1",
+      "analysis": "销售明确报出账户号P05432C1，虽用词‘招募号码’应为‘账户号码’（ASR误识），但数字准确且上下文指向账户识别，可视为有效核对。"
+    },
+    {
+      "category": "1. 核实客户身份",
+      "requirement": "确认专业投资者身份（PI）",
+      "status": "Incomplete",
+      "evidence": "B: 属于专业投资者产品属于非复杂产品只限于非复杂产品",
+      "analysis": "销售提及‘专业投资者产品’，但未确认客户是否符合PI定义（如资产门槛），亦未要求客户明示确认其PI身份，仅单方面定性，不符合‘确认’要求。"
+    },
+    {
+      "category": "1. 核实客户身份",
+      "requirement": "(如需) 核对个人/公司资料（证件号码/登记电话/地址/电邮等）",
+      "status": "Missing",
+      "evidence": "",
+      "analysis": "全程未提及任何公司注册资料、授权人身份、登记联系方式或地址等辅助验证信息。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认产品类型（复杂/非复杂）",
+      "status": "Confirmed",
+      "evidence": "B: 属于专业投资者产品属于非复杂产品只限于非复杂产品",
+      "analysis": "销售明确声明该产品为‘非复杂产品’，符合模板要求。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：买入/沽出",
+      "status": "Confirmed",
+      "evidence": "B: 现在付数贵公司的交易指数为买入",
+      "analysis": "ASR将‘复述’误为‘付数’，‘交易指数’应为‘交易指令’，但‘买入’一词清晰出现，可确认方向。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：交易日期",
+      "status": "Confirmed",
+      "evidence": "B: 交易日期是2025年8月1号",
+      "analysis": "日期明确报出，格式完整（年月日），符合要求。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：债券代码 (ISIN)",
+      "status": "Incomplete",
+      "evidence": "B: ICINCOS US912828CGL90",
+      "analysis": "ISIN标准格式应为12位字母数字组合（如US912828CGL9），但此处混入‘ICINCOS’（疑似ASR将‘ISIN is’误识为‘ICINCOS’），且末尾多出‘0’；实际有效ISIN片段‘US912828CGL9’可辨识，但整体呈现不规范，影响准确性确认。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：票息率 (Coupon Rate)",
+      "status": "Incomplete",
+      "evidence": "B: 庫帕瑞10%",
+      "analysis": "‘庫帕瑞’为ASR对‘Coupon Rate’的音译误写，‘10%’数值可识别，但未说明是年化票息、固定/浮动，亦无单位确认（如‘10% p.a.’），属信息不完整。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：派息频率 (Frequency)",
+      "status": "Confirmed",
+      "evidence": "B: 派息频率是每半年",
+      "analysis": "明确表述‘每半年’，符合要求。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：到期日 (Maturity Date)",
+      "status": "Incomplete",
+      "evidence": "B: 到期日期是2026年的2月15号",
+      "analysis": "日期格式基本完整，但‘2026年的2月15号’口语化表达，未严格按‘YYYY-MM-DD’或‘2026年2月15日’书面规范复述；且未确认客户是否听清并认可。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：价格",
+      "status": "Confirmed",
+      "evidence": "B: 數號價格是102",
+      "analysis": "‘數號’为ASR误识（应为‘售价’或‘价格’），但‘102’明确，结合债券报价惯例可推断为百分比报价（102%面值），可接受为已复述。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "确认复述交易指令：数量/交易金额",
+      "status": "Confirmed",
+      "evidence": "B: 數量是美金100萬",
+      "analysis": "金额‘美金100萬’（即USD 1,000,000）表述清晰，币种、数值完整。"
+    },
+    {
+      "category": "2. 确认交易详情及声明",
+      "requirement": "(如需) 解释产品条款 (Economic Terms)",
+      "status": "Missing",
+      "evidence": "",
+      "analysis": "未见对债券本金保障、赎回条款、违约触发机制、流动性安排等经济条款的主动解释，仅复述基础参数。"
+    },
+    {
+      "category": "3. 交易相关资料披露",
+      "requirement": "披露华泰金控的主事人身份及背对背交易利润",
+      "status": "Confirmed",
+      "evidence": "B: 接下来看华泰金融控股香港有限公司及华泰轻控为客户买卖债券并因产生身份通过背对背交易获得交易利润",
+      "analysis": "虽‘华泰轻控’应为‘华泰证券（香港）’或‘华泰金融控股’的ASR误写，且语句不通顺（‘因产生身份’应为‘以主事人身份’），但核心要素‘华泰金融控股香港有限公司’‘背对背交易’‘获得交易利润’均已覆盖。"
+    },
+    {
+      "category": "3. 交易相关资料披露",
+      "requirement": "披露关联收益百分比上限（如1%）",
+      "status": "Confirmed",
+      "evidence": "B: 华泰轻控及其有关联系人与本交易中赚取的收益占交易金额的百分比尚限为1%",
+      "analysis": "明确披露上限为1%，数值与监管常见要求一致，表述完整。"
+    },
+    {
+      "category": "3. 交易相关资料披露",
+      "requirement": "披露与发行人的关系",
+      "status": "Confirmed",
+      "evidence": "B: 华泰轻控与产品发行人的关系列关系是没有联系会公司",
+      "analysis": "ASR严重误识（‘列关系是没有联系会公司’），但可还原为‘与发行人没有联系’，意思明确，符合披露要求。"
+    },
+    {
+      "category": "4. 风险揭示与确认",
+      "requirement": "确认客户明白债券特点及风险",
+      "status": "Incomplete",
+      "evidence": "B: 会公司确认清楚并明白其债券之特点及风险并同意认购执行",
+      "analysis": "销售单方面陈述‘会公司确认清楚并明白……’，但未向客户提问确认（如‘您是否清楚？’），也无客户口头确认‘明白’，仅为销售自我宣读，缺乏互动验证。"
+    },
+    {
+      "category": "4. 风险揭示与确认",
+      "requirement": "确认交易执行及风险由客户承担",
+      "status": "Confirmed",
+      "evidence": "B: 执行此交易风险由贵公司承担",
+      "analysis": "明确声明风险由客户承担，表述清晰。"
+    },
+    {
+      "category": "4. 风险揭示与确认",
+      "requirement": "确认费用扣除授权",
+      "status": "Confirmed",
+      "evidence": "B: 贵公司明白本交易所产生的相关费用收费及支出并授权本公司从阁下账户中扣除执行上述交易的相关款项",
+      "analysis": "涵盖费用认知与扣款授权两个要件，语义完整。"
+    },
+    {
+      "category": "4. 风险揭示与确认",
+      "requirement": "集中度风险披露 (如涉及)",
+      "status": "Missing",
+      "evidence": "",
+      "analysis": "未提及客户当前持仓、净资产规模、单一债券/发行人集中度占比，亦无‘是否超过30%/60%’的评估及确认环节，完全缺失。"
+    },
+    {
+      "category": "4. 风险揭示与确认",
+      "requirement": "投资年期不匹配披露 (如涉及)",
+      "status": "Missing",
+      "evidence": "",
+      "analysis": "未说明客户投资目标期限，亦未对比债券剩余期限（约半年）与客户资金使用计划，无相关风险提示与确认。"
+    },
+    {
+      "category": "5. 最终下单确认",
+      "requirement": "询问客户是否确认以上声明并同意执行交易",
+      "status": "Confirmed",
+      "evidence": "B: 请问您是否确认以上声明并同意执行此交易",
+      "analysis": "问题完整，符合模板措辞要求。"
+    },
+    {
+      "category": "5. 最终下单确认",
+      "requirement": "客户明确回答“是”或“确认”",
+      "status": "Confirmed",
+      "evidence": "D: 可以；D: 可以；D: 进行谢谢",
+      "analysis": "客户三次以‘可以’正面回应，其中两次紧接确认提问后，构成明确、无歧义的下单同意。"
+    }
+  ],
+  "final_order_confirmed": true,
+  "final_order_evidence": "D: 可以；D: 可以；D: 进行谢谢",
+  "raw_dialogue": [
+    {
+      "speaker": "A",
+      "content": "Wei?",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "喂 你好 请问是王云 请王总吗",
+      "timestamp": null
+    },
+    {
+      "speaker": "A",
+      "content": "Wei, dui.",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "你好 我是丽莎 华泰金融这边的 那我们开始录音好吗",
+      "timestamp": null
+    },
+    {
+      "speaker": "C",
+      "content": "Mm, okay.",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "好的谢谢您然后贵公司的招募号码是P05432C1属于专业投资者产品属于非复杂产品只限于非复杂产品现在付数贵公司的交易指数为买入交易日期是2025年8月1号ICINCOS US912828CGL90库帕瑞10%派息频率是每半年到期日期是2026年的2月15号",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "數號價格是102數量是美金100萬",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "接下来看华泰金融控股香港有限公司及华泰轻控为客户买卖债券并因产生身份通过背对背交易获得交易利润债券承盘价格已包括该交易利润华泰轻控及其有关联系人与本交易中赚取的收益占交易金额的百分比尚限为1%华泰轻控与产品发行人的关系列关系是没有联系会公司确认清楚并明白其债券之特点及风险并同意认购执行",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "执行此交易风险由贵公司承担 贵公司明白本交易所产生的相关费用收费及支出并授权本公司从阁下账户中扣除执行上述交易的相关款项 请问您是否确认以上声明并同意执行此交易",
+      "timestamp": null
+    },
+    {
+      "speaker": "D",
+      "content": "可以",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "好的",
+      "timestamp": null
+    },
+    {
+      "speaker": "D",
+      "content": "可以",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "没有",
+      "timestamp": null
+    },
+    {
+      "speaker": "D",
+      "content": "进行谢谢",
+      "timestamp": null
+    },
+    {
+      "speaker": "B",
+      "content": "其他问题的话我们会安排为阁下执行此交易 好谢谢您 拜拜",
+      "timestamp": null
+    },
+    {
+      "speaker": "E",
+      "content": "Bye.",
+      "timestamp": null
+    }
+  ]
+}
